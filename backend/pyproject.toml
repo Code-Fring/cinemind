@@ -1,0 +1,72 @@
+[project]
+name = "cinemind-backend"
+version = "0.1.0"
+description = "CineMind movie discovery backend"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "httpx>=0.28.0",
+    "python-multipart>=0.0.12",
+    "redis>=5.2.0",
+    "prisma>=0.15.0",
+    "numpy>=2.1.0",
+    "scikit-learn>=1.5.0",
+    "tenacity>=8.5.0",
+    "python-dotenv>=1.0.1",
+    "loguru>=0.7.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.7.0",
+    "mypy>=1.11.0",
+    "types-passlib>=1.7.4",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "httpx>=0.28.0",
+    "ruff>=0.7.0",
+    "mypy>=1.11.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+select = ["E", "F", "I", "UP", "B", "C4", "PTH", "T20", "ARG", "ERA", "PD", "PL", "TRY", "SIM", "TID", "RUF", "RET", "PERF", "QF", "NPY", "PLE", "BLE", "FA", "ISC", "ICN", "PIE", "TCH", "INT", "PTH", "FLY", "NPY", "PD", "PL", "RET", "SIM", "TID", "TRY", "UP", "ARG", "B", "C4", "ERA", "E", "F", "I", "ISC", "ICN", "PIE", "TCH", "INT", "PERF", "QF", "RUF", "BLE", "FA", "NPY", "PD", "PL", "RET", "SIM", "TID", "TRY", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["app/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"

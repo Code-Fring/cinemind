@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  watchedMovies WatchedMovie[]
+  preferences   Preference[]
+  searches      Search[]
+  @@map("users")
+}
+
+model Movie {
+  id              String    @id @default(cuid())
+  tmdbId          Int       @unique
+  title           String
+  originalTitle   String?
+  overview        String?
+  posterPath      String?
+  backdropPath    String?
+  releaseDate     DateTime?
+  runtime         Int?
+  voteAverage     Float?
+  voteCount       Int?
+  popularity      Float?
+  genres          MovieGenre[]
+  cast            Cast[]
+  crew            Crew[]
+  embedding       Embedding?
+  watchedBy       WatchedMovie[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  @@index([title])
+  @@index([popularity])
+  @@index([voteAverage])
+  @@map("movies")
+}
+
+model Genre {
+  id    String       @id @default(cuid())
+  tmdbId Int        @unique
+  name  String
+  movies MovieGenre[]
+  @@map("genres")
+}
+
+model MovieGenre {
+  movieId String
+  movie   Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  genreId String
+  genre   Genre  @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  @@id([movieId, genreId])
+  @@map("movie_genres")
+}
+
+model Cast {
+  id           String @id @default(cuid())
+  tmdbId       Int
+  name         String
+  character    String?
+  profilePath  String?
+  order        Int
+  movieId      String
+  movie        Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  @@index([movieId])
+  @@map("cast")
+}
+
+model Crew {
+  id           String @id @default(cuid())
+  tmdbId       Int
+  name         String
+  job          String
+  department   String
+  profilePath  String?
+  movieId      String
+  movie        Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  @@index([movieId])
+  @@map("crew")
+}
+
+model Embedding {
+  id        String @id @default(cuid())
+  movieId   String @unique
+  movie     Movie  @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  vector    Float[]
+  model     String
+  createdAt DateTime @default(now())
+  @@map("embeddings")
+}
+
+model WatchedMovie {
+  id        String      @id @default(cuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movieId   String
+  movie     Movie       @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  rating    Int?
+  status    WatchStatus @default(WATCHED)
+  watchedAt DateTime    @default(now())
+  notes     String?
+  @@unique([userId, movieId])
+  @@index([userId])
+  @@index([status])
+  @@map("watched_movies")
+}
+
+model Preference {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key       String
+  value     String
+  weight    Float    @default(1.0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, key])
+  @@index([userId])
+  @@map("preferences")
+}
+
+model Search {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  query     String
+  results   String
+  createdAt DateTime @default(now())
+  @@index([userId])
+  @@map("searches")
+}
+
+enum WatchStatus {
+  WATCHED
+  LIKED
+  DISLIKED
+  SKIPPED
+  WATCHLIST
+}

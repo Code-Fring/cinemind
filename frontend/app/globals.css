@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-cinematic: "Space Grotesk", system-ui, sans-serif;
+    --font-display: "Syne", system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-cinematic-800;
+  }
+
+  body {
+    @apply bg-cinematic-950 text-cinematic-50 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-accent-500/30 text-cinematic-50;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cinematic-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cinematic-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cinematic-600;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-600 text-white hover:bg-accent-500 active:bg-accent-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-cinematic-800 text-cinematic-100 hover:bg-cinematic-700 border border-cinematic-700;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-cinematic-300 hover:bg-cinematic-800 hover:text-cinematic-100;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-lg bg-cinematic-900 border border-cinematic-700 text-cinematic-100 placeholder-cinematic-500 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-cinematic-900/80 backdrop-blur-sm border border-cinematic-800 rounded-xl overflow-hidden transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:border-accent-500/30 hover:shadow-lg hover:shadow-accent-500/10;
+  }
+
+  .glass {
+    @apply bg-cinematic-900/60 backdrop-blur-md border border-cinematic-800/50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-stagger {
+    animation-fill-mode: both;
+  }
+}
